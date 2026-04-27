@@ -1,0 +1,3 @@
+## 2026-04-27 - Added Screen Reader Labels to Minimalist Forms
+**Learning:** Minimalist forms often omit visible `<label>` elements and rely solely on `placeholder` attributes for design purposes. This causes a significant accessibility issue as screen readers cannot reliably identify the purpose of each field, making the form difficult or impossible for visually impaired users to complete.
+**Action:** Always add a visually hidden label (e.g., using a `.sr-only` class) and link it to the input field using `htmlFor` and `id` attributes. This preserves the minimalist visual design while providing complete context for assistive technologies.

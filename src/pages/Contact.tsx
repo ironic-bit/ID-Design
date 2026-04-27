@@ -53,7 +53,9 @@ export default function Contact() {
               <form onSubmit={handleSubmit} className="space-y-6">
                 <ScrollReveal delay={0.1}>
                   <div>
+                    <label htmlFor="name" className="sr-only">Name</label>
                     <input
+                      id="name"
                       type="text"
                       placeholder="Name"
                       value={formData.name}
@@ -66,7 +68,9 @@ export default function Contact() {
                 
                 <ScrollReveal delay={0.15}>
                   <div>
+                    <label htmlFor="email" className="sr-only">Email</label>
                     <input
+                      id="email"
                       type="email"
                       placeholder="Email"
                       value={formData.email}
@@ -79,7 +83,9 @@ export default function Contact() {
                 
                 <ScrollReveal delay={0.2}>
                   <div>
+                    <label htmlFor="projectType" className="sr-only">Project Type</label>
                     <select
+                      id="projectType"
                       value={formData.projectType}
                       onChange={(e) => setFormData({ ...formData, projectType: e.target.value })}
                       className="w-full bg-transparent border-b border-[var(--mist)] py-3 font-['Inter'] text-base text-[var(--charcoal)] focus:outline-none focus:border-[var(--charcoal)] transition-colors duration-300 cursor-pointer"
@@ -96,7 +102,9 @@ export default function Contact() {
                 
                 <ScrollReveal delay={0.25}>
                   <div>
+                    <label htmlFor="budget" className="sr-only">Budget Range</label>
                     <select
+                      id="budget"
                       value={formData.budget}
                       onChange={(e) => setFormData({ ...formData, budget: e.target.value })}
                       className="w-full bg-transparent border-b border-[var(--mist)] py-3 font-['Inter'] text-base text-[var(--charcoal)] focus:outline-none focus:border-[var(--charcoal)] transition-colors duration-300 cursor-pointer"
@@ -113,7 +121,9 @@ export default function Contact() {
                 
                 <ScrollReveal delay={0.3}>
                   <div>
+                    <label htmlFor="message" className="sr-only">Message</label>
                     <textarea
+                      id="message"
                       placeholder="Message"
                       rows={4}
                       value={formData.message}
