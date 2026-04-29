@@ -9,12 +9,18 @@ export default function Contact() {
     budget: '',
     message: '',
   })
+  const [isSubmitting, setIsSubmitting] = useState(false)
 
-  const handleSubmit = (e: React.FormEvent) => {
+  const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault()
-    // Handle form submission
+    setIsSubmitting(true)
+
+    // Simulate async request
+    await new Promise(resolve => setTimeout(resolve, 1500))
+
     alert('Thank you for your message! We will get back to you soon.')
     setFormData({ name: '', email: '', projectType: '', budget: '', message: '' })
+    setIsSubmitting(false)
   }
 
   return (
@@ -53,37 +59,46 @@ export default function Contact() {
               <form onSubmit={handleSubmit} className="space-y-6">
                 <ScrollReveal delay={0.1}>
                   <div>
+                    <label htmlFor="name" className="sr-only">Name</label>
                     <input
+                      id="name"
                       type="text"
                       placeholder="Name"
                       value={formData.name}
                       onChange={(e) => setFormData({ ...formData, name: e.target.value })}
-                      className="w-full bg-transparent border-b border-[var(--mist)] py-3 font-['Inter'] text-base text-[var(--charcoal)] placeholder:text-[var(--sage-muted)] focus:outline-none focus:border-[var(--charcoal)] transition-colors duration-300"
+                      className="w-full bg-transparent border-b border-[var(--mist)] py-3 font-['Inter'] text-base text-[var(--charcoal)] placeholder:text-[var(--sage-muted)] focus:outline-none focus:border-[var(--charcoal)] transition-colors duration-300 disabled:opacity-50 disabled:cursor-not-allowed"
                       required
+                      disabled={isSubmitting}
                     />
                   </div>
                 </ScrollReveal>
                 
                 <ScrollReveal delay={0.15}>
                   <div>
+                    <label htmlFor="email" className="sr-only">Email</label>
                     <input
+                      id="email"
                       type="email"
                       placeholder="Email"
                       value={formData.email}
                       onChange={(e) => setFormData({ ...formData, email: e.target.value })}
-                      className="w-full bg-transparent border-b border-[var(--mist)] py-3 font-['Inter'] text-base text-[var(--charcoal)] placeholder:text-[var(--sage-muted)] focus:outline-none focus:border-[var(--charcoal)] transition-colors duration-300"
+                      className="w-full bg-transparent border-b border-[var(--mist)] py-3 font-['Inter'] text-base text-[var(--charcoal)] placeholder:text-[var(--sage-muted)] focus:outline-none focus:border-[var(--charcoal)] transition-colors duration-300 disabled:opacity-50 disabled:cursor-not-allowed"
                       required
+                      disabled={isSubmitting}
                     />
                   </div>
                 </ScrollReveal>
                 
                 <ScrollReveal delay={0.2}>
                   <div>
+                    <label htmlFor="projectType" className="sr-only">Project Type</label>
                     <select
+                      id="projectType"
                       value={formData.projectType}
                       onChange={(e) => setFormData({ ...formData, projectType: e.target.value })}
-                      className="w-full bg-transparent border-b border-[var(--mist)] py-3 font-['Inter'] text-base text-[var(--charcoal)] focus:outline-none focus:border-[var(--charcoal)] transition-colors duration-300 cursor-pointer"
+                      className="w-full bg-transparent border-b border-[var(--mist)] py-3 font-['Inter'] text-base text-[var(--charcoal)] focus:outline-none focus:border-[var(--charcoal)] transition-colors duration-300 cursor-pointer disabled:opacity-50 disabled:cursor-not-allowed"
                       required
+                      disabled={isSubmitting}
                     >
                       <option value="" disabled>Project Type</option>
                       <option value="interior">Interior Design</option>
@@ -96,11 +111,14 @@ export default function Contact() {
                 
                 <ScrollReveal delay={0.25}>
                   <div>
+                    <label htmlFor="budget" className="sr-only">Budget Range</label>
                     <select
+                      id="budget"
                       value={formData.budget}
                       onChange={(e) => setFormData({ ...formData, budget: e.target.value })}
-                      className="w-full bg-transparent border-b border-[var(--mist)] py-3 font-['Inter'] text-base text-[var(--charcoal)] focus:outline-none focus:border-[var(--charcoal)] transition-colors duration-300 cursor-pointer"
+                      className="w-full bg-transparent border-b border-[var(--mist)] py-3 font-['Inter'] text-base text-[var(--charcoal)] focus:outline-none focus:border-[var(--charcoal)] transition-colors duration-300 cursor-pointer disabled:opacity-50 disabled:cursor-not-allowed"
                       required
+                      disabled={isSubmitting}
                     >
                       <option value="" disabled>Budget Range</option>
                       <option value="<500jt">&lt; 500 Juta</option>
@@ -113,13 +131,16 @@ export default function Contact() {
                 
                 <ScrollReveal delay={0.3}>
                   <div>
+                    <label htmlFor="message" className="sr-only">Message</label>
                     <textarea
+                      id="message"
                       placeholder="Message"
                       rows={4}
                       value={formData.message}
                       onChange={(e) => setFormData({ ...formData, message: e.target.value })}
-                      className="w-full bg-transparent border-b border-[var(--mist)] py-3 font-['Inter'] text-base text-[var(--charcoal)] placeholder:text-[var(--sage-muted)] focus:outline-none focus:border-[var(--charcoal)] transition-colors duration-300 resize-none"
+                      className="w-full bg-transparent border-b border-[var(--mist)] py-3 font-['Inter'] text-base text-[var(--charcoal)] placeholder:text-[var(--sage-muted)] focus:outline-none focus:border-[var(--charcoal)] transition-colors duration-300 resize-none disabled:opacity-50 disabled:cursor-not-allowed"
                       required
+                      disabled={isSubmitting}
                     />
                   </div>
                 </ScrollReveal>
@@ -127,9 +148,20 @@ export default function Contact() {
                 <ScrollReveal delay={0.35}>
                   <button
                     type="submit"
-                    className="w-full bg-[var(--charcoal)] text-[var(--ivory)] font-['Inter'] text-sm uppercase tracking-[0.1em] py-4 hover:bg-[var(--deep-plum)] transition-colors duration-300"
+                    disabled={isSubmitting}
+                    className="w-full flex justify-center items-center gap-2 bg-[var(--charcoal)] text-[var(--ivory)] font-['Inter'] text-sm uppercase tracking-[0.1em] py-4 hover:bg-[var(--deep-plum)] transition-colors duration-300 disabled:opacity-80 disabled:cursor-not-allowed"
                   >
-                    Send Message
+                    {isSubmitting ? (
+                      <>
+                        <svg className="animate-spin h-5 w-5 text-[var(--ivory)]" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24">
+                          <circle className="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" strokeWidth="4"></circle>
+                          <path className="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z"></path>
+                        </svg>
+                        Sending...
+                      </>
+                    ) : (
+                      'Send Message'
+                    )}
                   </button>
                 </ScrollReveal>
               </form>
