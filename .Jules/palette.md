@@ -1,0 +1,3 @@
+## 2024-03-21 - Accessible Placeholder-Only Forms
+**Learning:** Found a pattern in the minimalist design where form inputs omit visible `<label>` elements in favor of `placeholder` attributes. While this achieves the desired aesthetic, it completely breaks screen reader accessibility since placeholders are often not announced reliably as accessible names.
+**Action:** When working on minimalist form designs that omit visual labels, always add descriptive `aria-label` attributes to the input elements. This ensures screen readers can announce the purpose of the input without compromising the visual design.
