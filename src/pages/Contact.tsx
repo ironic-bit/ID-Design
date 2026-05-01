@@ -9,12 +9,19 @@ export default function Contact() {
     budget: '',
     message: '',
   })
+  const [isSubmitting, setIsSubmitting] = useState(false)
 
-  const handleSubmit = (e: React.FormEvent) => {
+  const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault()
+    setIsSubmitting(true)
+
+    // Simulate network request
+    await new Promise(resolve => setTimeout(resolve, 800))
+
     // Handle form submission
     alert('Thank you for your message! We will get back to you soon.')
     setFormData({ name: '', email: '', projectType: '', budget: '', message: '' })
+    setIsSubmitting(false)
   }
 
   return (
@@ -56,10 +63,12 @@ export default function Contact() {
                     <input
                       type="text"
                       placeholder="Name"
+                      aria-label="Name"
                       value={formData.name}
                       onChange={(e) => setFormData({ ...formData, name: e.target.value })}
                       className="w-full bg-transparent border-b border-[var(--mist)] py-3 font-['Inter'] text-base text-[var(--charcoal)] placeholder:text-[var(--sage-muted)] focus:outline-none focus:border-[var(--charcoal)] transition-colors duration-300"
                       required
+                      disabled={isSubmitting}
                     />
                   </div>
                 </ScrollReveal>
@@ -69,10 +78,12 @@ export default function Contact() {
                     <input
                       type="email"
                       placeholder="Email"
+                      aria-label="Email address"
                       value={formData.email}
                       onChange={(e) => setFormData({ ...formData, email: e.target.value })}
                       className="w-full bg-transparent border-b border-[var(--mist)] py-3 font-['Inter'] text-base text-[var(--charcoal)] placeholder:text-[var(--sage-muted)] focus:outline-none focus:border-[var(--charcoal)] transition-colors duration-300"
                       required
+                      disabled={isSubmitting}
                     />
                   </div>
                 </ScrollReveal>
@@ -81,9 +92,11 @@ export default function Contact() {
                   <div>
                     <select
                       value={formData.projectType}
+                      aria-label="Project Type"
                       onChange={(e) => setFormData({ ...formData, projectType: e.target.value })}
-                      className="w-full bg-transparent border-b border-[var(--mist)] py-3 font-['Inter'] text-base text-[var(--charcoal)] focus:outline-none focus:border-[var(--charcoal)] transition-colors duration-300 cursor-pointer"
+                      className="w-full bg-transparent border-b border-[var(--mist)] py-3 font-['Inter'] text-base text-[var(--charcoal)] focus:outline-none focus:border-[var(--charcoal)] transition-colors duration-300 cursor-pointer disabled:opacity-50 disabled:cursor-not-allowed"
                       required
+                      disabled={isSubmitting}
                     >
                       <option value="" disabled>Project Type</option>
                       <option value="interior">Interior Design</option>
@@ -98,9 +111,11 @@ export default function Contact() {
                   <div>
                     <select
                       value={formData.budget}
+                      aria-label="Budget Range"
                       onChange={(e) => setFormData({ ...formData, budget: e.target.value })}
-                      className="w-full bg-transparent border-b border-[var(--mist)] py-3 font-['Inter'] text-base text-[var(--charcoal)] focus:outline-none focus:border-[var(--charcoal)] transition-colors duration-300 cursor-pointer"
+                      className="w-full bg-transparent border-b border-[var(--mist)] py-3 font-['Inter'] text-base text-[var(--charcoal)] focus:outline-none focus:border-[var(--charcoal)] transition-colors duration-300 cursor-pointer disabled:opacity-50 disabled:cursor-not-allowed"
                       required
+                      disabled={isSubmitting}
                     >
                       <option value="" disabled>Budget Range</option>
                       <option value="<500jt">&lt; 500 Juta</option>
@@ -115,11 +130,13 @@ export default function Contact() {
                   <div>
                     <textarea
                       placeholder="Message"
+                      aria-label="Message"
                       rows={4}
                       value={formData.message}
                       onChange={(e) => setFormData({ ...formData, message: e.target.value })}
                       className="w-full bg-transparent border-b border-[var(--mist)] py-3 font-['Inter'] text-base text-[var(--charcoal)] placeholder:text-[var(--sage-muted)] focus:outline-none focus:border-[var(--charcoal)] transition-colors duration-300 resize-none"
                       required
+                      disabled={isSubmitting}
                     />
                   </div>
                 </ScrollReveal>
@@ -127,9 +144,10 @@ export default function Contact() {
                 <ScrollReveal delay={0.35}>
                   <button
                     type="submit"
-                    className="w-full bg-[var(--charcoal)] text-[var(--ivory)] font-['Inter'] text-sm uppercase tracking-[0.1em] py-4 hover:bg-[var(--deep-plum)] transition-colors duration-300"
+                    disabled={isSubmitting}
+                    className="w-full bg-[var(--charcoal)] text-[var(--ivory)] font-['Inter'] text-sm uppercase tracking-[0.1em] py-4 hover:bg-[var(--deep-plum)] transition-colors duration-300 disabled:opacity-70 disabled:cursor-not-allowed flex items-center justify-center gap-2"
                   >
-                    Send Message
+                    {isSubmitting ? 'Sending...' : 'Send Message'}
                   </button>
                 </ScrollReveal>
               </form>
