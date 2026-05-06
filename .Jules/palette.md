@@ -1,0 +1,3 @@
+## 2025-05-06 - Form Fields Require Explicit Labels
+**Learning:** Form inputs that rely solely on `placeholder` attributes without an associated `<label>` or `aria-label` are inaccessible to screen reader users, making it impossible for them to understand the field's purpose.
+**Action:** Always provide explicit labeling for form fields. If a visual label disrupts the design and cannot be added, ensure every `<input>`, `<select>`, and `<textarea>` has a descriptive `aria-label` attribute.
