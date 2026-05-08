@@ -1,5 +1,6 @@
 import { useState } from 'react'
 import ScrollReveal from '../components/ScrollReveal'
+import { Spinner } from '../components/ui/spinner'
 
 export default function Contact() {
   const [formData, setFormData] = useState({
@@ -9,10 +10,16 @@ export default function Contact() {
     budget: '',
     message: '',
   })
+  const [isSubmitting, setIsSubmitting] = useState(false)
 
-  const handleSubmit = (e: React.FormEvent) => {
+  const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault()
-    // Handle form submission
+    setIsSubmitting(true)
+
+    // Simulate API call
+    await new Promise(resolve => setTimeout(resolve, 1500))
+
+    setIsSubmitting(false)
     alert('Thank you for your message! We will get back to you soon.')
     setFormData({ name: '', email: '', projectType: '', budget: '', message: '' })
   }
@@ -127,9 +134,11 @@ export default function Contact() {
                 <ScrollReveal delay={0.35}>
                   <button
                     type="submit"
-                    className="w-full bg-[var(--charcoal)] text-[var(--ivory)] font-['Inter'] text-sm uppercase tracking-[0.1em] py-4 hover:bg-[var(--deep-plum)] transition-colors duration-300"
+                    disabled={isSubmitting}
+                    className="w-full flex items-center justify-center gap-2 bg-[var(--charcoal)] text-[var(--ivory)] font-['Inter'] text-sm uppercase tracking-[0.1em] py-4 hover:bg-[var(--deep-plum)] transition-colors duration-300 disabled:opacity-70 disabled:cursor-not-allowed"
                   >
-                    Send Message
+                    {isSubmitting && <Spinner className="text-[var(--ivory)]" />}
+                    {isSubmitting ? 'Sending...' : 'Send Message'}
                   </button>
                 </ScrollReveal>
               </form>
