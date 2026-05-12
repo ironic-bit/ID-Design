@@ -1,0 +1,3 @@
+## 2024-05-12 - Replaced blocking alerts with toasts for form submissions
+**Learning:** Using blocking `alert()` dialogues for form submissions interrupts the user flow and provides a poor experience. Non-blocking notifications (toasts) combined with a clear visual loading state (spinner and disabled inputs) offer immediate, gentle feedback while preserving the context of the user's action.
+**Action:** Always prefer non-blocking toast notifications (like `sonner`) over native alerts, and ensure forms have clear `isSubmitting` states with disabled inputs to prevent duplicate submissions and provide visual confirmation of processing.
