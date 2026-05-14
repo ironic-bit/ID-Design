@@ -6,6 +6,7 @@ import About from './pages/About'
 import Services from './pages/Services'
 import Portfolio from './pages/Portfolio'
 import Contact from './pages/Contact'
+import { Toaster } from './components/ui/sonner'
 
 export default function App() {
   return (
@@ -21,6 +22,7 @@ export default function App() {
         </Routes>
       </main>
       <Footer />
+      <Toaster />
     </div>
   )
 }
