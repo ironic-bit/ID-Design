@@ -1,7 +1,10 @@
 import { useState } from 'react'
 import ScrollReveal from '../components/ScrollReveal'
+import { toast } from 'sonner'
+import { Loader2 } from 'lucide-react'
 
 export default function Contact() {
+  const [isSubmitting, setIsSubmitting] = useState(false)
   const [formData, setFormData] = useState({
     name: '',
     email: '',
@@ -10,11 +13,19 @@ export default function Contact() {
     message: '',
   })
 
-  const handleSubmit = (e: React.FormEvent) => {
+  const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault()
-    // Handle form submission
-    alert('Thank you for your message! We will get back to you soon.')
+    setIsSubmitting(true)
+
+    // Simulate network request
+    await new Promise(resolve => setTimeout(resolve, 1000))
+
+    toast.success('Thank you for your message!', {
+      description: 'We will get back to you soon.',
+    })
+
     setFormData({ name: '', email: '', projectType: '', budget: '', message: '' })
+    setIsSubmitting(false)
   }
 
   return (
@@ -54,6 +65,7 @@ export default function Contact() {
                 <ScrollReveal delay={0.1}>
                   <div>
                     <input
+                      aria-label="Name"
                       type="text"
                       placeholder="Name"
                       value={formData.name}
@@ -67,6 +79,7 @@ export default function Contact() {
                 <ScrollReveal delay={0.15}>
                   <div>
                     <input
+                      aria-label="Email"
                       type="email"
                       placeholder="Email"
                       value={formData.email}
@@ -80,6 +93,7 @@ export default function Contact() {
                 <ScrollReveal delay={0.2}>
                   <div>
                     <select
+                      aria-label="Project Type"
                       value={formData.projectType}
                       onChange={(e) => setFormData({ ...formData, projectType: e.target.value })}
                       className="w-full bg-transparent border-b border-[var(--mist)] py-3 font-['Inter'] text-base text-[var(--charcoal)] focus:outline-none focus:border-[var(--charcoal)] transition-colors duration-300 cursor-pointer"
@@ -97,6 +111,7 @@ export default function Contact() {
                 <ScrollReveal delay={0.25}>
                   <div>
                     <select
+                      aria-label="Budget Range"
                       value={formData.budget}
                       onChange={(e) => setFormData({ ...formData, budget: e.target.value })}
                       className="w-full bg-transparent border-b border-[var(--mist)] py-3 font-['Inter'] text-base text-[var(--charcoal)] focus:outline-none focus:border-[var(--charcoal)] transition-colors duration-300 cursor-pointer"
@@ -114,6 +129,7 @@ export default function Contact() {
                 <ScrollReveal delay={0.3}>
                   <div>
                     <textarea
+                      aria-label="Message"
                       placeholder="Message"
                       rows={4}
                       value={formData.message}
@@ -127,9 +143,17 @@ export default function Contact() {
                 <ScrollReveal delay={0.35}>
                   <button
                     type="submit"
-                    className="w-full bg-[var(--charcoal)] text-[var(--ivory)] font-['Inter'] text-sm uppercase tracking-[0.1em] py-4 hover:bg-[var(--deep-plum)] transition-colors duration-300"
+                    disabled={isSubmitting}
+                    className="w-full flex items-center justify-center gap-2 bg-[var(--charcoal)] text-[var(--ivory)] font-['Inter'] text-sm uppercase tracking-[0.1em] py-4 hover:bg-[var(--deep-plum)] transition-colors duration-300 disabled:opacity-70 disabled:cursor-not-allowed"
                   >
-                    Send Message
+                    {isSubmitting ? (
+                      <>
+                        <Loader2 className="h-4 w-4 animate-spin" />
+                        <span>Sending...</span>
+                      </>
+                    ) : (
+                      'Send Message'
+                    )}
                   </button>
                 </ScrollReveal>
               </form>
