@@ -55,6 +55,7 @@ export default function Contact() {
                   <div>
                     <input
                       type="text"
+                      aria-label="Name"
                       placeholder="Name"
                       value={formData.name}
                       onChange={(e) => setFormData({ ...formData, name: e.target.value })}
@@ -68,6 +69,7 @@ export default function Contact() {
                   <div>
                     <input
                       type="email"
+                      aria-label="Email"
                       placeholder="Email"
                       value={formData.email}
                       onChange={(e) => setFormData({ ...formData, email: e.target.value })}
@@ -80,6 +82,7 @@ export default function Contact() {
                 <ScrollReveal delay={0.2}>
                   <div>
                     <select
+                      aria-label="Project Type"
                       value={formData.projectType}
                       onChange={(e) => setFormData({ ...formData, projectType: e.target.value })}
                       className="w-full bg-transparent border-b border-[var(--mist)] py-3 font-['Inter'] text-base text-[var(--charcoal)] focus:outline-none focus:border-[var(--charcoal)] transition-colors duration-300 cursor-pointer"
@@ -97,6 +100,7 @@ export default function Contact() {
                 <ScrollReveal delay={0.25}>
                   <div>
                     <select
+                      aria-label="Budget Range"
                       value={formData.budget}
                       onChange={(e) => setFormData({ ...formData, budget: e.target.value })}
                       className="w-full bg-transparent border-b border-[var(--mist)] py-3 font-['Inter'] text-base text-[var(--charcoal)] focus:outline-none focus:border-[var(--charcoal)] transition-colors duration-300 cursor-pointer"
@@ -114,6 +118,7 @@ export default function Contact() {
                 <ScrollReveal delay={0.3}>
                   <div>
                     <textarea
+                      aria-label="Message"
                       placeholder="Message"
                       rows={4}
                       value={formData.message}
