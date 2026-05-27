@@ -54,6 +54,7 @@ export default function Contact() {
                 <ScrollReveal delay={0.1}>
                   <div>
                     <input
+                      aria-label="Name"
                       type="text"
                       placeholder="Name"
                       value={formData.name}
@@ -67,6 +68,7 @@ export default function Contact() {
                 <ScrollReveal delay={0.15}>
                   <div>
                     <input
+                      aria-label="Email"
                       type="email"
                       placeholder="Email"
                       value={formData.email}
@@ -80,6 +82,7 @@ export default function Contact() {
                 <ScrollReveal delay={0.2}>
                   <div>
                     <select
+                      aria-label="Project Type"
                       value={formData.projectType}
                       onChange={(e) => setFormData({ ...formData, projectType: e.target.value })}
                       className="w-full bg-transparent border-b border-[var(--mist)] py-3 font-['Inter'] text-base text-[var(--charcoal)] focus:outline-none focus:border-[var(--charcoal)] transition-colors duration-300 cursor-pointer"
@@ -97,6 +100,7 @@ export default function Contact() {
                 <ScrollReveal delay={0.25}>
                   <div>
                     <select
+                      aria-label="Budget Range"
                       value={formData.budget}
                       onChange={(e) => setFormData({ ...formData, budget: e.target.value })}
                       className="w-full bg-transparent border-b border-[var(--mist)] py-3 font-['Inter'] text-base text-[var(--charcoal)] focus:outline-none focus:border-[var(--charcoal)] transition-colors duration-300 cursor-pointer"
@@ -114,6 +118,7 @@ export default function Contact() {
                 <ScrollReveal delay={0.3}>
                   <div>
                     <textarea
+                      aria-label="Message"
                       placeholder="Message"
                       rows={4}
                       value={formData.message}
