@@ -1,0 +1,1 @@
+## 2024-05-28 - Placeholder labels in Contact Form\n**Learning:** The contact form relies on visual placeholders instead of explicit `<label>` tags, which makes it less accessible for screen readers.\n**Action:** Added `aria-label` attributes to all form inputs to ensure proper screen reader support.
