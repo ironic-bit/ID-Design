@@ -70,6 +70,7 @@ export default function Navigation() {
             onClick={() => setMenuOpen(!menuOpen)}
             className="md:hidden flex flex-col gap-[6px] p-2"
             aria-label="Toggle menu"
+            aria-expanded={menuOpen}
           >
             <span
               className={`block w-6 h-[2px] bg-[var(--charcoal)] transition-all duration-300 ${
