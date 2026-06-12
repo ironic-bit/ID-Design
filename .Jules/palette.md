@@ -1,0 +1,1 @@
+## 2024-06-12 - Missing Aria Labels in Forms\n**Learning:** Forms in this application often rely on visual placeholders instead of explicit `<label>` tags, making them inaccessible to screen readers. \n**Action:** Always ensure `aria-label` attributes are added to all inputs, selects, and textareas to maintain accessibility when visual labels are missing.

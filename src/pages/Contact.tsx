@@ -56,6 +56,7 @@ export default function Contact() {
                     <input
                       type="text"
                       placeholder="Name"
+                      aria-label="Name"
                       value={formData.name}
                       onChange={(e) => setFormData({ ...formData, name: e.target.value })}
                       className="w-full bg-transparent border-b border-[var(--mist)] py-3 font-['Inter'] text-base text-[var(--charcoal)] placeholder:text-[var(--sage-muted)] focus:outline-none focus:border-[var(--charcoal)] transition-colors duration-300"
@@ -69,6 +70,7 @@ export default function Contact() {
                     <input
                       type="email"
                       placeholder="Email"
+                      aria-label="Email"
                       value={formData.email}
                       onChange={(e) => setFormData({ ...formData, email: e.target.value })}
                       className="w-full bg-transparent border-b border-[var(--mist)] py-3 font-['Inter'] text-base text-[var(--charcoal)] placeholder:text-[var(--sage-muted)] focus:outline-none focus:border-[var(--charcoal)] transition-colors duration-300"
@@ -81,6 +83,7 @@ export default function Contact() {
                   <div>
                     <select
                       value={formData.projectType}
+                      aria-label="Project Type"
                       onChange={(e) => setFormData({ ...formData, projectType: e.target.value })}
                       className="w-full bg-transparent border-b border-[var(--mist)] py-3 font-['Inter'] text-base text-[var(--charcoal)] focus:outline-none focus:border-[var(--charcoal)] transition-colors duration-300 cursor-pointer"
                       required
@@ -98,6 +101,7 @@ export default function Contact() {
                   <div>
                     <select
                       value={formData.budget}
+                      aria-label="Budget Range"
                       onChange={(e) => setFormData({ ...formData, budget: e.target.value })}
                       className="w-full bg-transparent border-b border-[var(--mist)] py-3 font-['Inter'] text-base text-[var(--charcoal)] focus:outline-none focus:border-[var(--charcoal)] transition-colors duration-300 cursor-pointer"
                       required
@@ -115,6 +119,7 @@ export default function Contact() {
                   <div>
                     <textarea
                       placeholder="Message"
+                      aria-label="Message"
                       rows={4}
                       value={formData.message}
                       onChange={(e) => setFormData({ ...formData, message: e.target.value })}
